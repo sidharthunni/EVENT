@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>VIDYUT FEST 2026 - Ticket Booking</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    overflow-x:hidden;
+    background:#000;
+    color:white;
+}
+
+/* BACKGROUND GIF */
+
+.bg{
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    background:url('suii.gif') center center/cover no-repeat;
+    filter:brightness(0.25);
+}
+
+.overlay{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(to bottom,rgba(0,0,0,.5),rgba(0,0,0,.92));
+    z-index:-1;
+}
+
+/* ZOOMABLE PAGE */
+
+.zoom-wrapper{
+    transform-origin:top left;
+    transition:0.2s;
+}
+
+/* NAVBAR */
+
+nav{
+    width:100%;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    backdrop-filter:blur(10px);
+    background:rgba(0,0,0,.35);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:2rem;
+    font-weight:700;
+    letter-spacing:3px;
+    color:#00f7ff;
+}
+
+.zoom-controls{
+    display:flex;
+    gap:10px;
+}
+
+.zoom-controls button{
+    width:45px;
+    height:45px;
+    border:none;
+    border-radius:12px;
+    background:#111;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.zoom-controls button:hover{
+    background:#00f7ff;
+    color:black;
+}
+
+/* HERO */
+
+.hero{
+    min-height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px;
+}
+
+.hero-content{
+    max-width:900px;
+}
+
+.hero h1{
+    font-size:6rem;
+    font-weight:700;
+    text-shadow:0 0 25px cyan;
+}
+
+.hero p{
+    margin-top:20px;
+    font-size:1.3rem;
+    color:#ddd;
+    line-height:1.8;
+}
+
+.hero button{
+    margin-top:35px;
+    padding:18px 40px;
+    border:none;
+    border-radius:50px;
+    background:#00f7ff;
+    color:black;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.hero button:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 30px #00f7ff;
+}
+
+/* BOOKING */
+
+.booking-section{
+    padding:80px 20px;
+    display:flex;
+    justify-content:center;
+}
+
+.booking-card{
+    width:100%;
+    max-width:1200px;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:30px;
+    backdrop-filter:blur(18px);
+    padding:40px;
+    box-shadow:0 0 40px rgba(0,255,255,.15);
+}
+
+.section-title{
+    text-align:center;
+    font-size:3rem;
+    margin-bottom:50px;
+    color:#00f7ff;
+}
+
+.ticket-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.ticket{
+    background:rgba(0,0,0,.45);
+    border-radius:25px;
+    padding:30px;
+    text-align:center;
+    transition:.4s;
+    border:2px solid transparent;
+}
+
+.ticket:hover{
+    transform:translateY(-10px);
+    border-color:#00f7ff;
+}
+
+.ticket h2{
+    margin-bottom:10px;
+    font-size:1.8rem;
+}
+
+.price{
+    font-size:2rem;
+    color:#00f7ff;
+    margin:15px 0;
+}
+
+.stock{
+    margin-bottom:20px;
+    color:#ffbdbd;
+}
+
+.qty-controls{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+}
+
+.qty-controls button{
+    width:40px;
+    height:40px;
+    border:none;
+    border-radius:50%;
+    background:#00f7ff;
+    color:black;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.qty{
+    font-size:1.5rem;
+    min-width:40px;
+}
+
+/* FORM */
+
+.form-section{
+    margin-top:50px;
+}
+
+form{
+    display:grid;
+    gap:20px;
+}
+
+input,select{
+    padding:18px;
+    border:none;
+    border-radius:15px;
+    background:rgba(255,255,255,.1);
+    color:white;
+    font-size:1rem;
+}
+
+input::placeholder{
+    color:#ccc;
+}
+
+.total-box{
+    margin-top:30px;
+    background:black;
+    border-radius:20px;
+    padding:25px;
+    text-align:center;
+}
+
+.total-box h2{
+    font-size:2rem;
+    color:#00f7ff;
+}
+
+.book-btn{
+    width:100%;
+    margin-top:20px;
+    padding:18px;
+    border:none;
+    border-radius:20px;
+    background:#00f7ff;
+    color:black;
+    font-size:1.1rem;
+    font-weight:700;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.book-btn:hover{
+    transform:scale(1.02);
+    box-shadow:0 0 30px cyan;
+}
+
+/* SUCCESS */
+
+.success{
+    display:none;
+    margin-top:40px;
+    padding:30px;
+    background:rgba(0,255,100,.12);
+    border:1px solid lime;
+    border-radius:20px;
+    text-align:center;
+}
+
+.success h2{
+    color:#67ff67;
+    margin-bottom:15px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:3rem;
+    }
+
+    .section-title{
+        font-size:2rem;
+    }
+
+    nav{
+        padding:15px;
+    }
+
+    .logo{
+        font-size:1.5rem;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+<div class="overlay"></div>
+
+<div class="zoom-wrapper" id="zoomWrapper">
+
+<nav>
+
+<div class="logo">VIDYUT FEST</div>
+
+<div class="zoom-controls">
+<button onclick="zoomOut()">-</button>
+<button onclick="zoomIn()">+</button>
+</div>
+
+</nav>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>VIDYUT FEST 2026</h1>
+
+<p>
+Experience Kerala’s most electrifying college fest with live music,
+DJ nights, tech events, gaming battles, cultural performances,
+celebrity shows and unlimited energy.
+</p>
+
+<button onclick="scrollToBooking()">
+BOOK TICKETS
+</button>
+
+</div>
+
+</section>
+
+<section class="booking-section" id="booking">
+
+<div class="booking-card">
+
+<h1 class="section-title">BOOK YOUR ENTRY</h1>
+
+<div class="ticket-grid">
+
+<!-- GENERAL -->
+
+<div class="ticket">
+
+<h2>General Entry</h2>
+
+<div class="price">₹299</div>
+
+<div class="stock">
+Tickets Left:
+<span id="stock-general">120</span>
+</div>
+
+<div class="qty-controls">
+<button onclick="changeQty('general',-1)">-</button>
+<div class="qty" id="qty-general">0</div>
+<button onclick="changeQty('general',1)">+</button>
+</div>
+
+</div>
+
+<!-- VIP -->
+
+<div class="ticket">
+
+<h2>VIP PASS</h2>
+
+<div class="price">₹799</div>
+
+<div class="stock">
+Tickets Left:
+<span id="stock-vip">45</span>
+</div>
+
+<div class="qty-controls">
+<button onclick="changeQty('vip',-1)">-</button>
+<div class="qty" id="qty-vip">0</div>
+<button onclick="changeQty('vip',1)">+</button>
+</div>
+
+</div>
+
+<!-- PRO SHOW -->
+
+<div class="ticket">
+
+<h2>PRO SHOW</h2>
+
+<div class="price">₹1499</div>
+
+<div class="stock">
+Tickets Left:
+<span id="stock-pro">20</span>
+</div>
+
+<div class="qty-controls">
+<button onclick="changeQty('pro',-1)">-</button>
+<div class="qty" id="qty-pro">0</div>
+<button onclick="changeQty('pro',1)">+</button>
+</div>
+
+</div>
+
+</div>
+
+<div class="form-section">
+
+<form id="bookingForm">
+
+<input type="text" placeholder="Full Name" required>
+
+<input type="email" placeholder="Email Address" required>
+
+<input type="tel" placeholder="Phone Number" required>
+
+<select required>
+<option value="">Select Department</option>
+<option>CSE</option>
+<option>ECE</option>
+<option>EEE</option>
+<option>ME</option>
+<option>Civil</option>
+<option>Other</option>
+</select>
+
+<div class="total-box">
+<h2>Total : ₹<span id="total">0</span></h2>
+</div>
+
+<button class="book-btn" type="submit">
+CONFIRM BOOKING
+</button>
+
+</form>
+
+<div class="success" id="successBox">
+
+<h2>BOOKING CONFIRMED</h2>
+
+<p>
+Your Vidyut Fest tickets have been reserved successfully.
+Show this confirmation at the entry gate.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+<script>
+
+let zoomLevel = 1;
+
+function zoomIn(){
+    zoomLevel += 0.1;
+    applyZoom();
+}
+
+function zoomOut(){
+    if(zoomLevel > 0.6){
+        zoomLevel -= 0.1;
+        applyZoom();
+    }
+}
+
+function applyZoom(){
+    document.getElementById("zoomWrapper").style.transform =
+    `scale(${zoomLevel})`;
+}
+
+/* TICKET SYSTEM */
+
+const prices = {
+    general:299,
+    vip:799,
+    pro:1499
+};
+
+const stock = {
+    general:120,
+    vip:45,
+    pro:20
+};
+
+const qty = {
+    general:0,
+    vip:0,
+    pro:0
+};
+
+function changeQty(type,change){
+
+    if(change === 1 && stock[type] <= 0){
+        alert("Tickets Sold Out");
+        return;
+    }
+
+    qty[type] += change;
+
+    if(qty[type] < 0){
+        qty[type] = 0;
+    }
+
+    if(change === 1 && stock[type] > 0){
+        stock[type]--;
+    }
+
+    if(change === -1 && qty[type] >= 0){
+        stock[type]++;
+    }
+
+    document.getElementById(`qty-${type}`).innerText =
+    qty[type];
+
+    document.getElementById(`stock-${type}`).innerText =
+    stock[type];
+
+    updateTotal();
+}
+
+function updateTotal(){
+
+    const total =
+        (qty.general * prices.general) +
+        (qty.vip * prices.vip) +
+        (qty.pro * prices.pro);
+
+    document.getElementById("total").innerText = total;
+}
+
+/* FORM */
+
+document.getElementById("bookingForm")
+.addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    const total =
+        qty.general +
+        qty.vip +
+        qty.pro;
+
+    if(total === 0){
+        alert("Select at least one ticket");
+        return;
+    }
+
+    document.getElementById("successBox")
+    .style.display = "block";
+
+    window.scrollTo({
+        top:document.body.scrollHeight,
+        behavior:"smooth"
+    });
+
+});
+
+/* SCROLL */
+
+function scrollToBooking(){
+
+    document.getElementById("booking")
+    .scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+</script>
+
+</body>
+</html>

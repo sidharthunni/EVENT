@@ -1,0 +1,118 @@
+.logo {
+    height: 45px;   /* controls size */
+    width: auto;
+    object-fit: contain;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #111;
+    color: white;
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    padding: 20px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: black;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: #ccc;
+    text-decoration: none;
+}
+
+nav a.active {
+    color: #ff5a00;
+}
+
+.buy-btn {
+    background: #ff5a00;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    color: white;
+}
+
+/* SECTION */
+.artists {
+    padding: 120px 80px;
+    text-align: center;
+}
+
+.artists h1 {
+    margin-bottom: 40px;
+    font-size: 40px;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+/* CARD */
+.card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* OVERLAY BOX */
+.overlay {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+
+    background: rgba(255, 180, 0, 0.6);
+    backdrop-filter: blur(10px);
+
+    padding: 20px;
+    border-radius: 15px;
+
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 0.3s;
+}
+
+/* SHOW ON HOVER */
+.card:hover .overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* TEXT */
+.overlay p {
+    margin: 5px 0;
+}
+
+.overlay hr {
+    margin: 10px 0;
+    border: none;
+    height: 1px;
+    background: rgba(0,0,0,0.2);
+}

@@ -1,0 +1,625 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: white;
+}
+
+/* TOP BAR */
+.top-bar {
+    background: #f4c430;
+    color: black;
+    text-align: center;
+    padding: 10px;
+    font-weight: 500;
+}
+
+/* NAVBAR */
+.navbar {
+    position: absolute;
+    width: 100%;
+    top: 50px;
+    padding: 20px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 2;
+}
+
+.logo {
+    height: 40px;   /* adjust this */
+    width: auto;
+    object-fit: contain;
+}
+
+/* NAV LINKS */
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-size: 15px;
+    transition: transform 0.2s ease, color 0.2s;
+}
+
+nav a {
+    position: relative;
+
+    text-decoration: none;
+    color: white;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    transition: transform 0.25s ease, color 0.25s ease;
+
+    animation: navGlow 2.5s ease-in-out infinite;
+}
+
+nav a::after {
+    content: attr(data-msg);
+
+    position: absolute;
+
+    top: 160%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 180px;
+    min-height: 70px;
+
+    background: rgba(0, 0, 0, 0.92);
+
+    color: white;
+
+    padding: 14px;
+
+    border-radius: 12px;
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    text-align: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    opacity: 0;
+
+    transition: opacity 0.3s ease;
+
+    pointer-events: none;
+
+    z-index: 999;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* show popup */
+nav a:hover::after {
+    opacity: 1;
+}
+
+/* show popup on hover */
+nav a:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+
+/* HOME - Violet */
+nav a:nth-child(1):hover {
+    color: #8f00ff;
+
+    text-shadow:
+    0 0 10px rgba(143,0,255,1),
+    0 0 25px rgba(143,0,255,0.8);
+
+    transform: scale(1.12);
+}
+
+/* ABOUT - Indigo */
+nav a:nth-child(2):hover {
+    color: #4b0082;
+
+    text-shadow:
+    0 0 10px rgba(75,0,130,1),
+    0 0 25px rgba(75,0,130,0.8);
+
+    transform: scale(1.12);
+}
+
+/* ARTISTS - Blue */
+nav a:nth-child(3):hover {
+    color: #00cfff;
+
+    text-shadow:
+    0 0 10px rgba(0,207,255,1),
+    0 0 25px rgba(0,207,255,0.8);
+
+    transform: scale(1.12);
+}
+
+/* SCHEDULE - Green */
+nav a:nth-child(4):hover {
+    color: #00ff88;
+
+    text-shadow:
+    0 0 10px rgba(0,255,136,1),
+    0 0 25px rgba(0,255,136,0.8);
+
+    transform: scale(1.12);
+}
+
+/* PRICING - Yellow */
+nav a:nth-child(5):hover {
+    color: #ffe600;
+
+    text-shadow:
+    0 0 10px rgba(255,230,0,1),
+    0 0 25px rgba(255,230,0,0.8);
+
+    transform: scale(1.12);
+}
+
+/* CONTACT - Red */
+nav a:nth-child(6):hover {
+    color: #ff3131;
+
+    text-shadow:
+    0 0 10px rgba(255,49,49,1),
+    0 0 25px rgba(255,49,49,0.8);
+
+    transform: scale(1.12);
+}
+
+/* BUTTON */
+.buy-btn {
+    background: linear-gradient(
+        270deg,
+        #ff5a00,
+        #ff00aa,
+        #7b2cff,
+        #00cfff,
+        #ff5a00
+    );
+
+    background-size: 800% 800%;
+
+    border: none;
+
+    padding: 10px 22px;
+
+    border-radius: 25px;
+
+    color: white;
+
+    cursor: pointer;
+
+    font-weight: 600;
+
+    transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+    animation:
+    gradientShift 8s ease infinite,
+    pulse 2.5s ease-in-out infinite;
+
+    box-shadow:
+    0 0 15px rgba(255,90,0,0.4);
+}
+
+/* HOVER (bulge effect) */
+.buy-btn:hover {
+    transform: scale(1.12);
+    box-shadow: 0 10px 30px rgba(255, 90, 0, 0.6);
+}
+
+/* CLICK (press effect — this is what most people forget) */
+.buy-btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 5px 15px rgba(255, 90, 0, 0.4);
+}
+
+/* HERO */
+.hero {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* GIF BACKGROUND */
+.hero-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: url('anime44.gif') center/cover no-repeat;
+    z-index: 0;
+}
+
+/* OVERLAY */
+.overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.6), rgba(0,0,0,0.8));
+    z-index: 1;
+}
+
+/* HERO CONTENT */
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    top: 40%;
+    transform: translateY(-50%);
+}
+
+.sub {
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.hero h1 {
+    font-size: 64px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+/* CTA BUTTON */
+.cta {
+    background: linear-gradient(
+        270deg,
+        #ff5a00,
+        #ff00aa,
+        #7b2cff,
+        #00cfff,
+        #ff5a00
+    );
+
+    background-size: 800% 800%;
+
+    border: none;
+
+    padding: 12px 25px;
+
+    border-radius: 30px;
+
+    color: white;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    animation:
+    gradientShift 8s ease infinite,
+    pulse 2.5s ease-in-out infinite;
+
+    transition: transform 0.2s ease;
+
+    box-shadow:
+    0 0 15px rgba(255,90,0,0.4);
+}
+
+/* hover bulge */
+.cta:hover {
+    transform: scale(1.12);
+}
+
+/* BOTTOM INFO */
+.hero-bottom {
+    position: absolute;
+    bottom: 30px;
+    width: 100%;
+    padding: 0 80px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 2;
+    font-size: 14px;
+}
+
+.socials span {
+    margin-left: 10px;
+    background: #ff5a00;
+    padding: 8px;
+    border-radius: 50%;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    nav {
+        display: none;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-bottom {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
+
+.hero h1 {
+    font-size: 64px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    0% {
+        text-shadow: 0 0 10px rgba(255,255,255,0.3),
+                     0 0 20px rgba(255,90,0,0.3);
+    }
+    100% {
+        text-shadow: 0 0 20px rgba(255,255,255,0.8),
+                     0 0 40px rgba(255,90,0,0.8);
+    }
+}
+
+.hero h1 {
+    font-size: 64px;
+    font-weight: 800;
+    margin-bottom: 20px;
+
+    animation: floatDance 3s ease-in-out infinite,
+               glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes floatDance {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-5px) rotate(-1deg);
+    }
+    50% {
+        transform: translateY(5px) rotate(1deg);
+    }
+    75% {
+        transform: translateY(-3px) rotate(-0.5deg);
+    }
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 rgba(255,90,0,0.4);
+    }
+    50% {
+        transform: scale(1.08);
+        box-shadow: 0 10px 30px rgba(255,90,0,0.6);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 rgba(255,90,0,0.4);
+    }
+}
+
+
+
+.hero-logo {
+    width: 120px;     /* adjust size */
+    margin-bottom: 15px;
+    opacity: 0.9;
+}
+
+@keyframes navGlow {
+
+    0% {
+        opacity: 0.8;
+
+        text-shadow:
+        0 0 5px rgba(0,255,255,0.2),
+        0 0 10px rgba(0,255,255,0.2);
+    }
+
+    50% {
+        opacity: 1;
+
+        text-shadow:
+        0 0 10px rgba(0,255,255,0.9),
+        0 0 20px rgba(0,255,255,0.8),
+        0 0 40px rgba(0,255,255,0.7);
+    }
+
+    100% {
+        opacity: 0.8;
+
+        text-shadow:
+        0 0 5px rgba(0,255,255,0.2),
+        0 0 10px rgba(0,255,255,0.2);
+    }
+}
+
+@keyframes gradientShift {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.logo-link {
+    position: relative;
+
+    display: inline-block;
+
+    transition: transform 0.3s ease;
+}
+
+.logo-link:hover {
+    transform: scale(1.08);
+}
+
+.logo-link::after {
+
+    content: attr(data-msg);
+
+    position: absolute;
+
+    top: 120%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 180px;
+
+    background: rgba(0,0,0,0.9);
+
+    color: white;
+
+    padding: 12px;
+
+    border-radius: 12px;
+
+    text-align: center;
+
+    font-size: 12px;
+
+    opacity: 0;
+
+    transition: opacity 0.3s ease;
+
+    pointer-events: none;
+
+    z-index: 999;
+}
+
+.logo-link {
+    position: relative;
+    display: inline-block;
+}
+
+.logo-link:hover::after {
+    opacity: 1;
+}
+
+.social-btn {
+
+    position: relative;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    background: #ff5a00;
+
+    color: white;
+
+    border-radius: 50%;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+
+/* FACEBOOK */
+.social-btn:nth-child(2):hover {
+
+    transform: scale(1.15);
+
+    background: #1877f2;
+
+    box-shadow:
+    0 0 10px rgba(24,119,242,0.9),
+    0 0 25px rgba(24,119,242,0.7);
+}
+
+/* TWITTER */
+.social-btn:nth-child(3):hover {
+
+    transform: scale(1.15);
+
+    background: #00cfff;
+
+    box-shadow:
+    0 0 10px rgba(0,207,255,0.9),
+    0 0 25px rgba(0,207,255,0.7);
+}
+
+/* INSTAGRAM */
+.social-btn:nth-child(4):hover {
+
+    transform: scale(1.15);
+
+    background: #ff00aa;
+
+    box-shadow:
+    0 0 10px rgba(255,0,170,0.9),
+    0 0 25px rgba(255,0,170,0.7);
+}
+
+.social-btn::after {
+
+    content: attr(data-msg);
+
+    position: absolute;
+
+    bottom: 140%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 170px;
+
+    background: rgba(0,0,0,0.92);
+
+    color: white;
+
+    padding: 10px;
+
+    border-radius: 10px;
+
+    text-align: center;
+
+    font-size: 11px;
+
+    opacity: 0;
+
+    transition: opacity 0.25s ease;
+
+    pointer-events: none;
+
+    z-index: 999;
+}
+
+.social-btn:hover::after {
+    opacity: 1;
+}

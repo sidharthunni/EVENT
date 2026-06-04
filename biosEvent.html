@@ -1,0 +1,1162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>VIDYUT FEST</title>
+
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  />
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    :root{
+      --bg:#050505;
+      --text:#ffffff;
+      --border:rgba(255,255,255,0.08);
+      --hover:#101010;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+
+      background:var(--bg);
+
+      color:white;
+
+      font-family:'Inter',sans-serif;
+
+      overflow-x:hidden;
+
+      cursor:none;
+
+    }
+
+    /* =========================
+       GRID
+    ========================= */
+
+    .grid{
+
+      position:fixed;
+
+      inset:0;
+
+      z-index:-2;
+
+      background-image:
+      linear-gradient(
+        rgba(255,255,255,0.025) 1px,
+        transparent 1px
+      ),
+
+      linear-gradient(
+        90deg,
+        rgba(255,255,255,0.025) 1px,
+        transparent 1px
+      );
+
+      background-size:55px 55px;
+
+    }
+
+    /* =========================
+       NOISE
+    ========================= */
+
+    .noise{
+
+      position:fixed;
+
+      inset:0;
+
+      z-index:-1;
+
+      opacity:0.03;
+
+      pointer-events:none;
+
+      background-image:
+      radial-gradient(
+        rgba(255,255,255,0.4) 1px,
+        transparent 1px
+      );
+
+      background-size:4px 4px;
+
+    }
+
+    /* =========================
+       CURSOR
+    ========================= */
+
+    .cursor{
+
+      position:fixed;
+
+      top:0;
+      left:0;
+
+      transform:translate(-50%,-50%);
+
+      z-index:999999;
+
+      pointer-events:none;
+
+      font-size:9px;
+
+      font-weight:700;
+
+      letter-spacing:3px;
+
+      text-transform:uppercase;
+
+      color:white;
+
+      padding:6px 12px;
+
+      border-radius:30px;
+
+      border:
+      1px solid rgba(255,255,255,0.12);
+
+      background:
+      rgba(255,255,255,0.03);
+
+      backdrop-filter:blur(8px);
+
+      box-shadow:
+      0 0 10px rgba(255,255,255,0.08);
+
+      white-space:nowrap;
+
+      transition:
+      scale 0.3s ease,
+      background 0.3s ease;
+
+    }
+
+    .cursor.active{
+      scale:1.4;
+    }
+
+    /* =========================
+       NAVBAR
+    ========================= */
+
+    .navbar{
+
+      position:fixed;
+
+      top:0;
+      left:0;
+
+      width:100%;
+
+      height:90px;
+
+      display:grid;
+
+      grid-template-columns:
+      26% 1fr 12%;
+
+      z-index:999;
+
+      background:
+      rgba(0,0,0,0.6);
+
+      backdrop-filter:blur(12px);
+
+    }
+
+    .nav-box{
+
+      border-right:
+      1px solid var(--border);
+
+      border-bottom:
+      1px solid var(--border);
+
+      display:flex;
+
+      align-items:center;
+      justify-content:center;
+
+    }
+
+    .nav-logo{
+      width:170px;
+      transition:0.4s ease;
+    }
+
+    .robot{
+      font-size:2rem;
+      transition:0.4s ease;
+    }
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero{
+
+      min-height:100vh;
+
+      padding-top:90px;
+
+      display:grid;
+
+      grid-template-columns:
+      1fr
+      1fr
+      1fr
+      120px
+      140px;
+
+    }
+
+    .card,
+    .vertical-panel,
+    .join-panel{
+
+      position:relative;
+
+      border-right:
+      1px solid var(--border);
+
+      border-bottom:
+      1px solid var(--border);
+
+      overflow:hidden;
+
+      display:flex;
+
+      align-items:center;
+      justify-content:center;
+
+      transition:
+      background 0.4s ease,
+      transform 0.4s ease,
+      box-shadow 0.4s ease;
+
+    }
+
+    .card{
+      cursor:none;
+    }
+
+    .card:hover,
+    .vertical-panel:hover,
+    .join-panel:hover{
+
+      background:white;
+
+      color:black;
+
+      transform:scale(1.03);
+
+      z-index:20;
+
+      box-shadow:
+      0 0 60px rgba(255,255,255,0.12);
+
+    }
+
+    .card-logo{
+
+      width:65%;
+
+      transition:
+      transform 0.4s ease,
+      filter 0.4s ease;
+
+    }
+
+    .card:hover .card-logo{
+
+      transform:scale(1.08);
+
+      filter:invert(1);
+
+    }
+
+    .card-footer{
+
+      position:absolute;
+
+      bottom:30px;
+      left:30px;
+      right:30px;
+
+      display:flex;
+
+      align-items:center;
+      justify-content:space-between;
+
+      font-size:1.7rem;
+
+      letter-spacing:5px;
+
+      font-weight:700;
+
+      transition:0.3s ease;
+
+    }
+
+    .vertical-panel p,
+    .join-panel p{
+
+      transform:rotate(-90deg);
+
+      white-space:nowrap;
+
+      font-size:2.2rem;
+
+      font-weight:800;
+
+      letter-spacing:4px;
+
+      transition:0.3s ease;
+
+    }
+
+    /* =========================
+       LINKS SECTION
+    ========================= */
+
+    .mini-links{
+
+      min-height:300px;
+
+      display:grid;
+
+      grid-template-columns:
+      repeat(3,1fr);
+
+    }
+
+    .mini-card{
+
+      position:relative;
+
+      border-right:
+      1px solid var(--border);
+
+      border-bottom:
+      1px solid var(--border);
+
+      display:flex;
+
+      flex-direction:column;
+
+      align-items:center;
+      justify-content:center;
+
+      gap:20px;
+
+      transition:
+      background 0.4s ease,
+      transform 0.4s ease,
+      color 0.4s ease;
+
+    }
+
+    .mini-card:hover{
+
+      background:white;
+
+      color:black;
+
+      transform:scale(1.03);
+
+      z-index:20;
+
+    }
+
+    .mini-card:hover i{
+      color:black;
+    }
+
+    .mini-card i{
+
+      font-size:4rem;
+
+      transition:0.4s ease;
+
+    }
+
+    .mini-card h3{
+
+      letter-spacing:3px;
+
+      font-size:1rem;
+
+    }
+
+    .mini-arrow{
+
+      position:absolute;
+
+      right:25px;
+      bottom:25px;
+
+      font-size:1.4rem;
+
+    }
+
+    /* =========================
+       ABOUT
+    ========================= */
+
+    .about{
+
+      min-height:100vh;
+
+      display:grid;
+
+      grid-template-columns:
+      26% 62% 12%;
+
+    }
+
+    .about-box{
+
+      border-right:
+      1px solid var(--border);
+
+      border-bottom:
+      1px solid var(--border);
+
+      display:flex;
+
+      align-items:center;
+      justify-content:center;
+
+      padding:50px;
+
+      transition:
+      background 0.4s ease,
+      color 0.4s ease,
+      transform 0.4s ease;
+
+    }
+
+    .about-box:hover{
+
+      background:white;
+
+      color:black;
+
+      transform:scale(1.02);
+
+      z-index:20;
+
+    }
+
+    .about-left h2{
+
+      font-size:4rem;
+
+      line-height:1.2;
+
+    }
+
+    .about-center p{
+
+      text-align:center;
+
+      font-size:1.8rem;
+
+      line-height:1.8;
+
+      color:#aaa;
+
+      transition:0.4s ease;
+
+    }
+
+    .about-box:hover .about-center p{
+      color:black;
+    }
+
+    .about-right p{
+
+      transform:rotate(-90deg);
+
+      white-space:nowrap;
+
+      font-size:2.2rem;
+
+      font-weight:800;
+
+    }
+
+    /* =========================
+       FEATURES
+    ========================= */
+
+    .features{
+
+      min-height:100vh;
+
+      display:grid;
+
+      grid-template-columns:
+      repeat(3,1fr);
+
+    }
+
+    .feature{
+
+      border-right:
+      1px solid var(--border);
+
+      border-bottom:
+      1px solid var(--border);
+
+      padding:60px;
+
+      display:flex;
+
+      flex-direction:column;
+
+      justify-content:center;
+
+      transition:
+      background 0.4s ease,
+      transform 0.4s ease,
+      color 0.4s ease;
+
+    }
+
+    .feature:hover{
+
+      background:white;
+
+      color:black;
+
+      transform:scale(1.03);
+
+      z-index:20;
+
+    }
+
+    .feature:hover p,
+    .feature:hover i{
+      color:black;
+    }
+
+    .feature i{
+
+      font-size:4rem;
+
+      margin-bottom:40px;
+
+      transition:0.4s ease;
+
+    }
+
+    .feature h3{
+
+      font-size:2rem;
+
+      margin-bottom:20px;
+
+      letter-spacing:2px;
+
+    }
+
+    .feature p{
+
+      color:#999;
+
+      line-height:1.8;
+
+      transition:0.4s ease;
+
+    }
+
+    /* =========================
+       ANIMATIONS
+    ========================= */
+
+    .fade-up{
+
+      opacity:0;
+
+      transform:translateY(40px);
+
+      animation:fadeUp 1s ease forwards;
+
+    }
+
+    .delay1{
+      animation-delay:0.2s;
+    }
+
+    .delay2{
+      animation-delay:0.4s;
+    }
+
+    @keyframes fadeUp{
+
+      to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+      }
+
+    }
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media(max-width:1000px){
+
+      body{
+        cursor:auto;
+      }
+
+      .cursor{
+        display:none;
+      }
+
+      .hero,
+      .mini-links,
+      .about,
+      .features{
+
+        grid-template-columns:1fr;
+
+      }
+
+      .vertical-panel,
+      .join-panel,
+      .about-right,
+      .nav-empty{
+
+        display:none;
+
+      }
+
+      .navbar{
+
+        grid-template-columns:
+        1fr 90px;
+
+      }
+
+      .card,
+      .mini-card,
+      .feature{
+
+        min-height:320px;
+
+      }
+
+      .about-left h2{
+
+        font-size:2rem;
+
+      }
+
+      .about-center p{
+
+        font-size:1.1rem;
+
+      }
+
+      .card-footer{
+
+        font-size:1rem;
+
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="grid"></div>
+
+  <div class="noise"></div>
+
+  <div class="cursor">
+    VIDYUT
+  </div>
+
+  <!-- NAVBAR -->
+
+  <nav class="navbar fade-up">
+
+    <div class="nav-box">
+
+      <img
+        src="vidyut2.png"
+        class="nav-logo"
+        id="mainLogo"
+      />
+
+    </div>
+
+    <div class="nav-box nav-empty"></div>
+
+    <div class="nav-box">
+      <i class="fa-solid fa-bolt robot"></i>
+    </div>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <a href="index.html" class="card fade-up">
+
+      <img
+        src="vidyut2.png"
+        class="card-logo"
+      />
+
+      <div class="card-footer">
+
+        <span>EVENTS</span>
+
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+      </div>
+
+    </a>
+
+    <div class="card fade-up delay1">
+
+      <img
+        src="vidyut2.png"
+        class="card-logo"
+      />
+
+      <div class="card-footer">
+
+        <span>WORKSHOPS</span>
+
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+      </div>
+
+    </div>
+
+    <div class="card fade-up delay2">
+
+      <img
+        src="vidyut2.png"
+        class="card-logo"
+      />
+
+      <div class="card-footer">
+
+        <span>PROSHOWS</span>
+
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+      </div>
+
+    </div>
+
+    <div class="vertical-panel fade-up delay1">
+
+      <p>
+        INDIA'S NO.1 FEST EXPERIENCE
+      </p>
+
+    </div>
+
+    <div class="join-panel fade-up delay2">
+
+      <p>
+        REGISTER NOW
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- MINI LINKS -->
+
+  <section class="mini-links">
+
+    <div class="mini-card">
+
+      <i class="fa-solid fa-music"></i>
+
+      <h3>PROSHOWS</h3>
+
+      <div class="mini-arrow">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+      </div>
+
+    </div>
+
+    <div class="mini-card">
+
+      <i class="fa-solid fa-trophy"></i>
+
+      <h3>COMPETITIONS</h3>
+
+      <div class="mini-arrow">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+      </div>
+
+    </div>
+
+    <div class="mini-card">
+
+      <i class="fa-solid fa-camera"></i>
+
+      <h3>MEDIA ZONE</h3>
+
+      <div class="mini-arrow">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section class="about">
+
+    <div class="about-box about-left">
+
+      <h2>
+        Converging Talent,
+        <br />
+        Creating Celebration.
+      </h2>
+
+    </div>
+
+    <div class="about-box about-center">
+
+      <p>
+        VIDYUT is a futuristic college fest experience blending music, innovation, technology, culture, competitions, workshops and unforgettable campus energy.
+      </p>
+
+    </div>
+
+    <div class="about-box about-right">
+
+      <p>
+        WHO ARE WE?
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- FEATURES -->
+
+  <section class="features">
+
+    <div class="feature">
+
+      <i class="fa-solid fa-headphones"></i>
+
+      <h3>
+        LIVE PROSHOWS
+      </h3>
+
+      <p>
+        Experience concerts, EDM nights and unforgettable performances.
+      </p>
+
+    </div>
+
+    <div class="feature">
+
+      <i class="fa-solid fa-lightbulb"></i>
+
+      <h3>
+        INNOVATION EVENTS
+      </h3>
+
+      <p>
+        Participate in hackathons, workshops and creative competitions.
+      </p>
+
+    </div>
+
+    <div class="feature">
+
+      <i class="fa-solid fa-fire"></i>
+
+      <h3>
+        CAMPUS ENERGY
+      </h3>
+
+      <p>
+        Experience the ultimate fest atmosphere with immersive visuals and experiences.
+      </p>
+
+    </div>
+
+  </section>
+
+  <script>
+
+    const cursor =
+    document.querySelector('.cursor');
+
+    let mouseX = 0;
+    let mouseY = 0;
+
+    let currentX = 0;
+    let currentY = 0;
+
+    /* =========================
+       CURSOR MOVEMENT
+    ========================= */
+
+    window.addEventListener(
+      'mousemove',
+      (e)=>{
+
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+
+      }
+    );
+
+    function animateCursor(){
+
+      currentX +=
+      (mouseX - currentX) * 0.12;
+
+      currentY +=
+      (mouseY - currentY) * 0.12;
+
+      cursor.style.left =
+      currentX + 'px';
+
+      cursor.style.top =
+      currentY + 'px';
+
+      requestAnimationFrame(
+        animateCursor
+      );
+
+    }
+
+    animateCursor();
+
+    /* =========================
+       HOVER EFFECTS
+    ========================= */
+
+    const hoverItems =
+    document.querySelectorAll(
+      '.card, .mini-card, .feature, .about-box, .join-panel, .vertical-panel'
+    );
+
+    hoverItems.forEach(item=>{
+
+      item.addEventListener(
+        'mouseenter',
+        ()=>{
+
+          cursor.classList.add(
+            'active'
+          );
+
+          const logos =
+          document.querySelectorAll(
+            '.card-logo, #mainLogo'
+          );
+
+          logos.forEach(logo=>{
+            logo.src = 'vidyut.png';
+          });
+
+        }
+      );
+
+      item.addEventListener(
+        'mouseleave',
+        ()=>{
+
+          cursor.classList.remove(
+            'active'
+          );
+
+          const logos =
+          document.querySelectorAll(
+            '.card-logo, #mainLogo'
+          );
+
+          logos.forEach(logo=>{
+            logo.src = 'vidyut2.png';
+          });
+
+        }
+      );
+
+    });
+
+    /* =========================
+       MAGNETIC EFFECT
+    ========================= */
+
+    hoverItems.forEach(item=>{
+
+      item.addEventListener(
+        'mousemove',
+        (e)=>{
+
+          const rect =
+          item.getBoundingClientRect();
+
+          const x =
+          e.clientX - rect.left - rect.width/2;
+
+          const y =
+          e.clientY - rect.top - rect.height/2;
+
+          item.style.transform =
+          `translate(
+            ${x * 0.04}px,
+            ${y * 0.04}px
+          ) scale(1.03)`;
+
+        }
+      );
+
+      item.addEventListener(
+        'mouseleave',
+        ()=>{
+
+          item.style.transform =
+          'translate(0,0) scale(1)';
+
+        }
+      );
+
+    });
+
+    /* =========================
+       PARALLAX GRID
+    ========================= */
+
+    const grid =
+    document.querySelector('.grid');
+
+    window.addEventListener(
+      'mousemove',
+      (e)=>{
+
+        const x =
+        (e.clientX / window.innerWidth - 0.5) * 10;
+
+        const y =
+        (e.clientY / window.innerHeight - 0.5) * 10;
+
+        grid.style.transform =
+        `translate(${x}px, ${y}px)`;
+
+      }
+    );
+
+    /* =========================
+       SCROLL FADE
+    ========================= */
+
+    const observer =
+    new IntersectionObserver((entries)=>{
+
+      entries.forEach(entry=>{
+
+        if(entry.isIntersecting){
+
+          entry.target.style.opacity = 1;
+          entry.target.style.transform = 'translateY(0)';
+
+        }
+
+      });
+
+    });
+
+    document.querySelectorAll(
+      '.feature, .mini-card, .about-box'
+    ).forEach(el=>{
+
+      el.style.opacity = 0;
+      el.style.transform = 'translateY(50px)';
+      el.style.transition = '1s ease';
+
+      observer.observe(el);
+
+    });
+
+  </script>
+
+</body>
+</html>
+```
+
+---
+
+# IMPORTANT
+
+Put these in same folder:
+
+```txt
+index.html
+vidyut.png
+vidyut2.png
+```
+
+* `vidyut2.png` = white logo for dark background
+* `vidyut.png` = black logo for white hover background
+
+Then run with Live Server in VS Code.

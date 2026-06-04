@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Festava Live</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <span>👤 Welcome to VIDYUT 2026</span>
+    </div>
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <!-- LOGO -->
+    <a href="https://www.amrita.edu/"
+       class="logo-link"
+       target="_blank"
+       data-msg="Click onto visit Official Amrita Website">
+
+        <img src="amritaviswa.webp" class="logo">
+
+    </a>
+
+    <!-- NAVIGATION -->
+    <nav>
+
+        <a class="active"
+           href="#"
+           data-msg="Every legend starts somewhere.">
+           Home
+        </a>
+
+        <a href="about.html"
+           data-msg="Every story has a beginning.">
+           About
+        </a>
+
+        <a href="artists.html"
+           data-msg="Music creates unforgettable memories.">
+           Artists
+        </a>
+
+        <a href="#"
+           data-msg="Be there when history happens.">
+           Schedule
+        </a>
+
+        <a href="#"
+           data-msg="Invest in experiences, not excuses.">
+           Pricing
+        </a>
+
+        <a href="#"
+           data-msg="Connections build the future.">
+           Contact
+        </a>
+
+    </nav>
+
+    <!-- BUTTON -->
+    <button class="buy-btn">
+        Buy Ticket
+    </button>
+
+</header>
+
+
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <!-- GIF BACKGROUND -->
+        <div class="hero-bg"></div>
+
+        <!-- DARK OVERLAY -->
+        <div class="overlay"></div>
+
+        <!-- CONTENT -->
+        <div class="hero-content">
+            <img src="mata.png" class="hero-logo">
+            <p>PRESENTS</p>
+
+            <h1>VIDYUT 2026</h1>
+
+            <button class="cta">Let's begin</button>
+        </div>
+
+        <!-- BOTTOM INFO -->
+        <div class="hero-bottom">
+            <div>🕒 11-14<sup>th</sup>, May 2026</div>
+            <div>📍 Amritapuri, Kerala</div>
+            <div class="socials">
+
+    <span class="share-text">Share:</span>
+
+    <a href="https://www.facebook.com/"
+       target="_blank"
+       class="social-btn"
+       data-msg="Join us on Facebook">
+       f
+    </a>
+
+    <a href="https://web.telegram.org/"
+       target="_blank"
+       class="social-btn"
+       data-msg="Follow the latest updates">
+       t
+    </a>
+
+    <a href="https://www.instagram.com/"
+       target="_blank"
+       class="social-btn"
+       data-msg="Experience the vibe on Instagram">
+       i
+    </a>
+
+</div>
+        </div>
+
+    </section>
+
+
+
+    <audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+window.addEventListener("load", () => {
+    const music = document.getElementById("bgMusic");
+
+    // try autoplay
+    music.play().catch(() => {
+        // fallback: play on first interaction
+        document.addEventListener("click", () => {
+            music.play();
+        }, { once: true });
+    });
+});
+</script>
+
+    
+
+    
+
+</body>
+</html>

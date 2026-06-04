@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VIDYUT FEST 2026</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:black;
+    overflow-x:hidden;
+    color:white;
+    cursor:none;
+}
+
+/* ================= CUSTOM CURSOR ================= */
+
+.cursor{
+    width:28px;
+    height:28px;
+
+    position:fixed;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(circle,
+    rgba(0,255,255,1),
+    rgba(0,255,255,.2));
+
+    box-shadow:
+    0 0 25px cyan,
+    0 0 50px cyan;
+
+    pointer-events:none;
+
+    transform:translate(-50%,-50%);
+
+    z-index:999999;
+}
+
+.cursor-text{
+
+    position:fixed;
+
+    color:white;
+
+    font-size:.7rem;
+    font-weight:700;
+
+    letter-spacing:3px;
+
+    pointer-events:none;
+
+    transform:translate(18px,18px);
+
+    z-index:999999;
+}
+
+/* ================= BACKGROUND ================= */
+
+.bg{
+
+    position:fixed;
+    inset:0;
+
+    background:url('suii.gif')
+    center center/cover no-repeat;
+
+    z-index:-5;
+
+    transform:scale(1.1);
+
+    filter:
+    brightness(.15)
+    saturate(1.4);
+}
+
+.overlay{
+
+    position:fixed;
+    inset:0;
+
+    background:
+    linear-gradient(to bottom,
+    rgba(0,0,0,.3),
+    rgba(0,0,0,.88));
+
+    z-index:-4;
+}
+
+/* ================= PARTICLES ================= */
+
+.particle{
+
+    position:fixed;
+
+    width:10px;
+    height:10px;
+
+    border-radius:50%;
+
+    background:cyan;
+
+    pointer-events:none;
+
+    animation:floatUp linear forwards;
+
+    z-index:-1;
+}
+
+@keyframes floatUp{
+
+    from{
+        transform:
+        translateY(100vh)
+        scale(0);
+
+        opacity:1;
+    }
+
+    to{
+        transform:
+        translateY(-120vh)
+        scale(2);
+
+        opacity:0;
+    }
+}
+
+/* ================= NAVBAR ================= */
+
+nav{
+
+    width:100%;
+
+    position:fixed;
+    top:0;
+
+    z-index:9999;
+
+    padding:18px 40px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:
+    rgba(0,0,0,.35);
+
+    backdrop-filter:blur(15px);
+
+    border-bottom:
+    1px solid rgba(255,255,255,.08);
+}
+
+.logo{
+
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.logo img{
+
+    width:70px;
+
+    animation:
+    logoFloat 3s infinite ease-in-out,
+    logoGlow 2s infinite alternate;
+
+    transition:.4s;
+}
+
+.logo img:hover{
+
+    transform:
+    scale(1.15)
+    rotate(10deg);
+}
+
+@keyframes logoFloat{
+
+    0%{
+        transform:
+        translateY(0px);
+    }
+
+    50%{
+        transform:
+        translateY(-10px);
+    }
+
+    100%{
+        transform:
+        translateY(0px);
+    }
+}
+
+@keyframes logoGlow{
+
+    from{
+        filter:
+        drop-shadow(0 0 8px cyan);
+    }
+
+    to{
+        filter:
+        drop-shadow(0 0 30px cyan);
+    }
+}
+
+.logo h1{
+
+    font-size:2rem;
+    letter-spacing:3px;
+
+    color:#00f7ff;
+
+    animation:glitch 2s infinite;
+}
+
+@keyframes glitch{
+
+    0%{
+        text-shadow:
+        0 0 10px cyan;
+    }
+
+    25%{
+        text-shadow:
+        3px 0 magenta,
+        -3px 0 cyan;
+    }
+
+    50%{
+        text-shadow:
+        -3px 0 lime,
+        3px 0 red;
+    }
+
+    100%{
+        text-shadow:
+        0 0 10px cyan;
+    }
+}
+
+.nav-buttons{
+
+    display:flex;
+    gap:18px;
+}
+
+.nav-buttons button{
+
+    padding:14px 24px;
+
+    border:none;
+
+    border-radius:16px;
+
+    background:
+    rgba(255,255,255,.08);
+
+    color:white;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    overflow:hidden;
+}
+
+.nav-buttons button:hover{
+
+    transform:
+    translateY(-4px)
+    scale(1.08);
+
+    background:#00f7ff;
+
+    color:black;
+
+    box-shadow:
+    0 0 30px cyan;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    padding:120px 20px 50px;
+}
+
+.hero-content{
+
+    max-width:1000px;
+}
+
+.hero h1{
+
+    font-size:7rem;
+
+    font-weight:800;
+
+    line-height:1;
+
+    position:relative;
+
+    color:white;
+
+    text-shadow:
+    0 0 25px cyan,
+    0 0 70px cyan;
+}
+
+.hero h1::after{
+
+    content:"⚡";
+
+    position:absolute;
+
+    margin-left:15px;
+
+    animation:
+    lightning 1s infinite alternate;
+}
+
+@keyframes lightning{
+
+    from{
+        transform:
+        translateY(-8px)
+        rotate(-15deg);
+
+        opacity:.5;
+    }
+
+    to{
+        transform:
+        translateY(10px)
+        rotate(15deg);
+
+        opacity:1;
+    }
+}
+
+.hero p{
+
+    margin-top:35px;
+
+    font-size:1.25rem;
+
+    color:#ddd;
+
+    line-height:2;
+
+    animation:
+    dance 3s infinite ease-in-out,
+    colorShift 6s infinite;
+}
+
+@keyframes dance{
+
+    0%{
+        transform:
+        translateY(0px)
+        rotate(0deg);
+    }
+
+    25%{
+        transform:
+        translateY(-8px)
+        rotate(-1deg);
+    }
+
+    50%{
+        transform:
+        translateY(0px)
+        rotate(1deg);
+    }
+
+    75%{
+        transform:
+        translateY(8px)
+        rotate(-1deg);
+    }
+
+    100%{
+        transform:
+        translateY(0px)
+        rotate(0deg);
+    }
+}
+
+@keyframes colorShift{
+
+    0%{
+        color:white;
+    }
+
+    25%{
+        color:cyan;
+    }
+
+    50%{
+        color:#ff00ff;
+    }
+
+    75%{
+        color:#00ff90;
+    }
+
+    100%{
+        color:white;
+    }
+}
+
+.hero-buttons{
+
+    margin-top:50px;
+
+    display:flex;
+    justify-content:center;
+    gap:20px;
+
+    flex-wrap:wrap;
+}
+
+.hero-buttons button{
+
+    padding:18px 40px;
+
+    border:none;
+
+    border-radius:60px;
+
+    font-size:1rem;
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.35s;
+}
+
+.primary-btn{
+
+    background:#00f7ff;
+    color:black;
+}
+
+.primary-btn:hover{
+
+    transform:
+    scale(1.08);
+
+    box-shadow:
+    0 0 40px cyan;
+}
+
+.secondary-btn{
+
+    background:
+    rgba(255,255,255,.08);
+
+    color:white;
+
+    border:
+    1px solid rgba(255,255,255,.1);
+}
+
+.secondary-btn:hover{
+
+    background:white;
+    color:black;
+
+    transform:
+    scale(1.08);
+}
+
+/* ================= CARDS ================= */
+
+.info-section{
+
+    padding:80px 40px;
+}
+
+.info-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:30px;
+}
+
+.info-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    background:
+    rgba(255,255,255,.06);
+
+    border-radius:30px;
+
+    padding:35px;
+
+    backdrop-filter:blur(15px);
+
+    border:
+    1px solid rgba(255,255,255,.08);
+
+    transition:.45s;
+}
+
+.info-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+    linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,.15),
+    transparent);
+
+    transform:translateX(-100%);
+
+    transition:1s;
+}
+
+.info-card:hover::before{
+
+    transform:translateX(100%);
+}
+
+.info-card:hover{
+
+    transform:
+    translateY(-12px)
+    scale(1.03);
+
+    box-shadow:
+    0 0 30px rgba(0,255,255,.35);
+}
+
+.info-card h2{
+
+    color:#00f7ff;
+
+    margin-bottom:15px;
+}
+
+.info-card p{
+
+    color:#ccc;
+
+    line-height:1.8;
+}
+
+/* ================= TICKET SECTION ================= */
+
+.ticket-section{
+
+    padding:80px 20px;
+}
+
+.section-title{
+
+    text-align:center;
+
+    font-size:4rem;
+
+    color:#00f7ff;
+
+    margin-bottom:60px;
+}
+
+.booking-layout{
+
+    display:flex;
+
+    gap:30px;
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+}
+
+/* ================= SEAT MAP ================= */
+
+.seat-container{
+
+    position:relative;
+
+    overflow:hidden;
+
+    flex:1;
+
+    min-width:700px;
+
+    background:
+    rgba(255,255,255,.05);
+
+    padding:40px;
+
+    border-radius:30px;
+
+    backdrop-filter:blur(18px);
+
+    border:
+    1px solid rgba(255,255,255,.08);
+}
+
+.screen{
+
+    width:80%;
+
+    margin:auto;
+
+    margin-bottom:60px;
+
+    padding:18px;
+
+    text-align:center;
+
+    border-radius:100px;
+
+    font-weight:700;
+
+    background:
+    linear-gradient(to right,
+    cyan,
+    white,
+    cyan);
+
+    color:black;
+
+    box-shadow:
+    0 0 30px cyan;
+}
+
+.row{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:12px;
+
+    margin-bottom:12px;
+}
+
+.seat{
+
+    width:42px;
+    height:42px;
+
+    border-radius:12px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border:2px solid cyan;
+
+    color:cyan;
+
+    background:
+    rgba(255,255,255,.05);
+
+    font-size:.8rem;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.seat:hover{
+
+    transform:
+    scale(1.18);
+
+    background:cyan;
+    color:black;
+
+    box-shadow:
+    0 0 25px cyan;
+}
+
+.selected{
+
+    background:cyan;
+    color:black;
+}
+
+.sold{
+
+    background:#444;
+
+    border:none;
+
+    color:#999;
+
+    cursor:not-allowed;
+}
+
+/* ================= PANEL ================= */
+
+.booking-panel{
+
+    width:360px;
+
+    background:
+    rgba(255,255,255,.06);
+
+    padding:35px;
+
+    border-radius:30px;
+
+    backdrop-filter:blur(18px);
+
+    border:
+    1px solid rgba(255,255,255,.08);
+
+    height:fit-content;
+
+    position:sticky;
+    top:110px;
+}
+
+.booking-panel h2{
+
+    color:#00f7ff;
+
+    margin-bottom:25px;
+}
+
+.ticket-type{
+
+    margin-bottom:20px;
+}
+
+.ticket-type button{
+
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:15px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    background:
+    rgba(255,255,255,.08);
+
+    color:white;
+
+    transition:.35s;
+}
+
+.ticket-type button:hover{
+
+    background:cyan;
+    color:black;
+}
+
+.active-ticket{
+
+    background:cyan !important;
+    color:black !important;
+}
+
+.summary{
+
+    margin-top:30px;
+
+    background:black;
+
+    padding:25px;
+
+    border-radius:20px;
+}
+
+.summary p{
+
+    margin-bottom:12px;
+}
+
+.book-btn{
+
+    width:100%;
+
+    margin-top:25px;
+
+    padding:18px;
+
+    border:none;
+
+    border-radius:18px;
+
+    background:cyan;
+    color:black;
+
+    font-size:1rem;
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.35s;
+}
+
+.book-btn:hover{
+
+    transform:
+    scale(1.05);
+
+    box-shadow:
+    0 0 35px cyan;
+}
+
+/* ================= POPUP ================= */
+
+.popup{
+
+    position:fixed;
+    inset:0;
+
+    background:
+    rgba(0,0,0,.85);
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    z-index:99999;
+}
+
+.popup-box{
+
+    width:420px;
+
+    background:#111;
+
+    border-radius:30px;
+
+    padding:40px;
+
+    text-align:center;
+
+    border:1px solid cyan;
+
+    box-shadow:
+    0 0 40px rgba(0,255,255,.4);
+
+    animation:pop .4s ease;
+}
+
+@keyframes pop{
+
+    from{
+        transform:
+        scale(.5);
+
+        opacity:0;
+    }
+
+    to{
+        transform:
+        scale(1);
+
+        opacity:1;
+    }
+}
+
+.popup-box h1{
+
+    color:cyan;
+
+    margin-bottom:20px;
+}
+
+.popup-box button{
+
+    margin-top:25px;
+
+    padding:15px 35px;
+
+    border:none;
+
+    border-radius:15px;
+
+    background:cyan;
+    color:black;
+
+    font-weight:700;
+
+    cursor:pointer;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:1100px){
+
+    .seat-container{
+        min-width:100%;
+    }
+
+    .booking-panel{
+        width:100%;
+        position:relative;
+        top:0;
+    }
+}
+
+@media(max-width:768px){
+
+    nav{
+        padding:15px;
+    }
+
+    .hero h1{
+        font-size:4rem;
+    }
+
+    .section-title{
+        font-size:2.8rem;
+    }
+
+    .seat{
+        width:34px;
+        height:34px;
+        font-size:.7rem;
+    }
+
+    .seat-container{
+        padding:20px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="cursor"></div>
+<div class="cursor-text">VIDYUT</div>
+
+<div class="bg"></div>
+<div class="overlay"></div>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+<div class="logo">
+
+<img src="vidyut.png">
+
+<h1>VIDYUT FEST</h1>
+
+</div>
+
+<div class="nav-buttons">
+
+<button onclick="scrollToSection('tickets')">
+Book Tickets
+</button>
+
+<button onclick="showAbout()">
+Explore
+</button>
+
+</div>
+
+</nav>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1 id="heroTitle">
+VIDYUT FEST 2026
+</h1>
+
+<p>
+
+The ultimate electrifying college fest experience with
+EDM nights, celebrity shows, gaming arenas,
+hackathons, laser visuals and nonstop energy.
+
+</p>
+
+<div class="hero-buttons">
+
+<button class="primary-btn"
+onclick="scrollToSection('tickets')">
+
+BOOK NOW
+
+</button>
+
+<button class="secondary-btn"
+onclick="showAbout()">
+
+EXPLORE FEST
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= INFO ================= -->
+
+<section class="info-section">
+
+<div class="info-grid">
+
+<div class="info-card">
+
+<h2>PRO SHOW</h2>
+
+<p>
+Massive artist lineup with cinematic visuals,
+laser lighting and crowd effects.
+</p>
+
+</div>
+
+<div class="info-card">
+
+<h2>TECH EVENTS</h2>
+
+<p>
+Hackathons, coding battles, robotics and AI competitions.
+</p>
+
+</div>
+
+<div class="info-card">
+
+<h2>GAMING ARENA</h2>
+
+<p>
+PS5, BGMI, eFootball and Valorant tournament zones.
+</p>
+
+</div>
+
+<div class="info-card">
+
+<h2>LIMITED ENTRY</h2>
+
+<p>
+Only limited seats available before booking closes.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= TICKETS ================= -->
+
+<section class="ticket-section" id="tickets">
+
+<h1 class="section-title">
+
+BOOK YOUR SEATS
+
+</h1>
+
+<div class="booking-layout">
+
+<!-- ================= SEATS ================= -->
+
+<div class="seat-container">
+
+<div class="screen">
+VIDYUT MAIN STAGE
+</div>
+
+<div id="seatMap"></div>
+
+</div>
+
+<!-- ================= PANEL ================= -->
+
+<div class="booking-panel">
+
+<h2>SELECT PASS</h2>
+
+<div class="ticket-type">
+
+<button class="active-ticket"
+onclick="selectTicket('General',299,this)">
+
+GENERAL - ₹299
+
+</button>
+
+</div>
+
+<div class="ticket-type">
+
+<button onclick="selectTicket('VIP',799,this)">
+
+VIP - ₹799
+
+</button>
+
+</div>
+
+<div class="ticket-type">
+
+<button onclick="selectTicket('PRO SHOW',1499,this)">
+
+PRO SHOW - ₹1499
+
+</button>
+
+</div>
+
+<div class="summary">
+
+<p>
+Seats:
+<span id="selectedSeats">
+None
+</span>
+</p>
+
+<p>
+Pass:
+<span id="ticketName">
+General
+</span>
+</p>
+
+<p>
+Total:
+₹<span id="total">0</span>
+</p>
+
+</div>
+
+<button class="book-btn"
+onclick="confirmBooking()">
+
+CONFIRM BOOKING
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= POPUP ================= -->
+
+<div class="popup" id="popup">
+
+<div class="popup-box">
+
+<h1>BOOKING CONFIRMED</h1>
+
+<p id="popupText"></p>
+
+<button onclick="closePopup()">
+
+DONE
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* ================= CUSTOM CURSOR ================= */
+
+const cursor =
+document.querySelector(".cursor");
+
+const cursorText =
+document.querySelector(".cursor-text");
+
+document.addEventListener("mousemove",(e)=>{
+
+    cursor.style.left =
+    e.clientX + "px";
+
+    cursor.style.top =
+    e.clientY + "px";
+
+    cursorText.style.left =
+    e.clientX + "px";
+
+    cursorText.style.top =
+    e.clientY + "px";
+});
+
+/* ================= PARTICLES ================= */
+
+function createParticle(){
+
+    const particle =
+    document.createElement("div");
+
+    particle.classList.add("particle");
+
+    particle.style.left =
+    Math.random()*window.innerWidth + "px";
+
+    particle.style.width =
+    5 + Math.random()*10 + "px";
+
+    particle.style.height =
+    particle.style.width;
+
+    particle.style.animationDuration =
+    3 + Math.random()*5 + "s";
+
+    particle.style.opacity =
+    Math.random();
+
+    document.body.appendChild(particle);
+
+    setTimeout(()=>{
+
+        particle.remove();
+
+    },7000);
+}
+
+setInterval(createParticle,100);
+
+/* ================= FESTIVAL BLAST ================= */
+
+function festivalBlast(){
+
+    for(let i=0;i<180;i++){
+
+        const flash =
+        document.createElement("div");
+
+        flash.style.position = "fixed";
+
+        flash.style.width = "6px";
+        flash.style.height = "6px";
+
+        flash.style.borderRadius = "50%";
+
+        flash.style.left =
+        window.innerWidth/2 + "px";
+
+        flash.style.top =
+        window.innerHeight/2 + "px";
+
+        flash.style.background =
+        `hsl(${Math.random()*360},
+        100%,60%)`;
+
+        flash.style.pointerEvents = "none";
+
+        flash.style.zIndex = "999999";
+
+        document.body.appendChild(flash);
+
+        const x =
+        (Math.random()-0.5)*1400;
+
+        const y =
+        (Math.random()-0.5)*1400;
+
+        flash.animate([
+
+            {
+                transform:
+                "translate(0,0) scale(0)",
+
+                opacity:1
+            },
+
+            {
+                transform:
+                `translate(${x}px,${y}px)
+                scale(3)`,
+
+                opacity:0
+            }
+
+        ],{
+
+            duration:1500,
+            easing:"ease-out"
+        });
+
+        setTimeout(()=>{
+
+            flash.remove();
+
+        },1500);
+    }
+}
+
+window.onload = ()=>{
+
+    festivalBlast();
+
+    setTimeout(festivalBlast,1000);
+};
+
+/* ================= PARALLAX ================= */
+
+document.addEventListener("mousemove",(e)=>{
+
+    const x =
+    (window.innerWidth/2 - e.pageX)/40;
+
+    const y =
+    (window.innerHeight/2 - e.pageY)/40;
+
+    document.querySelector(".bg")
+    .style.transform =
+    `translate(${x}px,${y}px)
+    scale(1.1)`;
+});
+
+/* ================= SEATS ================= */
+
+const seatMap =
+document.getElementById("seatMap");
+
+let selectedSeats = [];
+
+let currentPrice = 299;
+
+let currentType = "General";
+
+for(let r=1;r<=10;r++){
+
+    const row =
+    document.createElement("div");
+
+    row.className = "row";
+
+    for(let s=1;s<=16;s++){
+
+        const seat =
+        document.createElement("div");
+
+        seat.className = "seat";
+
+        seat.innerText = s;
+
+        if(Math.random() < 0.12){
+
+            seat.classList.add("sold");
+
+        }else{
+
+            seat.addEventListener(
+            "click",
+            ()=>toggleSeat(seat)
+            );
+        }
+
+        row.appendChild(seat);
+    }
+
+    seatMap.appendChild(row);
+}
+
+/* ================= SELECT ================= */
+
+function toggleSeat(seat){
+
+    if(seat.classList.contains("sold"))
+    return;
+
+    seat.classList.toggle("selected");
+
+    const seatNo =
+    seat.innerText;
+
+    if(seat.classList.contains("selected")){
+
+        selectedSeats.push(seatNo);
+
+    }else{
+
+        selectedSeats =
+        selectedSeats.filter(
+        s=>s!==seatNo
+        );
+    }
+
+    updateSummary();
+}
+
+/* ================= SUMMARY ================= */
+
+function updateSummary(){
+
+    document.getElementById(
+    "selectedSeats"
+    ).innerText =
+
+    selectedSeats.length ?
+
+    selectedSeats.join(", ")
+
+    :
+
+    "None";
+
+    document.getElementById(
+    "total"
+    ).innerText =
+
+    selectedSeats.length
+    * currentPrice;
+}
+
+/* ================= PASS ================= */
+
+function selectTicket(name,price,btn){
+
+    currentType = name;
+
+    currentPrice = price;
+
+    document.getElementById(
+    "ticketName"
+    ).innerText = name;
+
+    document.querySelectorAll(
+    ".ticket-type button"
+    ).forEach(b=>
+    b.classList.remove(
+    "active-ticket"
+    ));
+
+    btn.classList.add(
+    "active-ticket"
+    );
+
+    updateSummary();
+}
+
+/* ================= BOOK ================= */
+
+function confirmBooking(){
+
+    if(selectedSeats.length===0){
+
+        alert(
+        "Select at least one seat"
+        );
+
+        return;
+    }
+
+    document.getElementById(
+    "popup"
+    ).style.display =
+    "flex";
+
+    document.getElementById(
+    "popupText"
+    ).innerHTML =
+
+    `
+    Seats:
+    <b>${selectedSeats.join(", ")}</b>
+
+    <br><br>
+
+    Pass:
+    <b>${currentType}</b>
+
+    <br><br>
+
+    Total:
+    <b>
+    ₹${selectedSeats.length * currentPrice}
+    </b>
+    `;
+}
+
+function closePopup(){
+
+    document.getElementById(
+    "popup"
+    ).style.display = "none";
+}
+
+/* ================= NAV ================= */
+
+function scrollToSection(id){
+
+    document.getElementById(id)
+    .scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+function showAbout(){
+
+    alert(
+
+    "VIDYUT FEST 2026\n\nThe ultimate college fest experience with pro shows, gaming, tech events and laser visuals."
+
+    );
+}
+
+/* ================= TYPE EFFECT ================= */
+
+const title =
+"VIDYUT FEST 2026";
+
+let index = 0;
+
+const heroTitle =
+document.getElementById("heroTitle");
+
+heroTitle.innerHTML = "";
+
+function typeEffect(){
+
+    if(index <= title.length){
+
+        heroTitle.innerHTML =
+        title.substring(0,index);
+
+        index++;
+
+        setTimeout(typeEffect,120);
+    }
+}
+
+typeEffect();
+
+</script>
+
+</body>
+
+</html>

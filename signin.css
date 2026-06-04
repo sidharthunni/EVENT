@@ -1,0 +1,356 @@
+/* ========================= */
+/* SIGN IN MODAL */
+/* ========================= */
+
+.signin-modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.65);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+  animation:fadeIn 0.25s ease;
+}
+
+
+/* ACTIVE MODAL */
+
+.signin-modal.show{
+  display:flex;
+}
+
+
+/* OVERLAY */
+
+.signin-overlay{
+  position:absolute;
+  inset:0;
+}
+
+
+/* BOX */
+
+.signin-box{
+  width:1000px;
+  height:620px;
+  background:#fff;
+  border-radius:18px;
+  overflow:hidden;
+  display:flex;
+  position:relative;
+  z-index:2;
+  box-shadow:0 20px 50px rgba(0,0,0,0.35);
+}
+
+
+/* LEFT SIDE */
+
+.signin-left{
+  width:38%;
+  background:#f8f1dc;
+  padding:50px 40px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+
+/* VIDYUT LOGO */
+
+.signin-logo{
+  font-size:54px;
+  font-weight:900;
+  color:#ff5a1f;
+  margin-bottom:20px;
+  letter-spacing:2px;
+}
+
+
+/* TITLE */
+
+.signin-left h2{
+  font-size:42px;
+  margin-bottom:30px;
+  color:#ff5a1f;
+}
+
+
+/* FORM */
+
+.signin-left form{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+
+/* INPUT */
+
+.signin-left input{
+  width:100%;
+  height:58px;
+  border:none;
+  border-radius:12px;
+  background:#a6c94f;
+  color:#fff;
+  padding:0 18px;
+  font-size:16px;
+  font-weight:600;
+  outline:none;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+
+.signin-left input::placeholder{
+  color:#eef5d0;
+}
+
+
+/* BUTTON */
+
+.signin-left button{
+  height:58px;
+  border:none;
+  border-radius:12px;
+  background:#ff5a1f;
+  color:#fff;
+  font-size:18px;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.25s ease;
+}
+
+
+.signin-left button:hover{
+  background:#e44d15;
+  transform:translateY(-2px);
+}
+
+
+/* SOCIAL */
+
+.social-text{
+  margin-top:28px;
+  color:#ff5a1f;
+  font-weight:600;
+}
+
+
+.social-icons{
+  display:flex;
+  gap:16px;
+  margin-top:18px;
+}
+
+
+.social-btn{
+  width:54px;
+  height:54px;
+  border-radius:12px;
+  background:#a6c94f;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#fff;
+  font-size:24px;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.25s ease;
+}
+
+
+.social-btn:hover{
+  transform:translateY(-2px);
+}
+
+
+/* REGISTER */
+
+.register-text{
+  margin-top:40px;
+  text-align:center;
+  color:#555;
+  line-height:1.6;
+}
+
+
+.register-text span{
+  color:#ff5a1f;
+  font-weight:700;
+  cursor:pointer;
+}
+
+
+/* RIGHT SIDE */
+
+.signin-right{
+  width:62%;
+  background:
+    linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.15)),
+    url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=1600&auto=format&fit=crop')
+    center/cover no-repeat;
+  position:relative;
+}
+
+
+/* OVERLAY CONTENT */
+
+.festival-overlay{
+  position:absolute;
+  bottom:60px;
+  left:60px;
+  color:#fff;
+}
+
+
+.festival-overlay h1{
+  font-size:68px;
+  font-weight:900;
+  letter-spacing:3px;
+  margin-bottom:16px;
+}
+
+
+.festival-overlay p{
+  font-size:22px;
+  line-height:1.5;
+  max-width:500px;
+}
+
+
+/* FADE */
+
+@keyframes fadeIn{
+
+  from{
+    opacity:0;
+    transform:scale(0.96);
+  }
+
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+
+}
+
+
+/* MOBILE */
+
+@media(max-width:1050px){
+
+  .signin-box{
+    width:92%;
+    height:auto;
+    flex-direction:column;
+  }
+
+  .signin-left{
+    width:100%;
+    padding:40px 24px;
+  }
+
+  .signin-right{
+    width:100%;
+    height:320px;
+  }
+
+  .festival-overlay{
+    left:30px;
+    bottom:30px;
+  }
+
+  .festival-overlay h1{
+    font-size:42px;
+  }
+
+  .festival-overlay p{
+    font-size:18px;
+  }
+
+}
+
+/* ========================= */
+/* WELCOME SUCCESS SCREEN */
+/* ========================= */
+
+.welcome-success{
+  position:absolute;
+  inset:0;
+  background:rgba(255,255,255,0.96);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:10;
+}
+
+
+/* SHOW */
+
+.welcome-success.show{
+  display:flex;
+}
+
+
+/* CONTENT */
+
+.welcome-content{
+  text-align:center;
+  animation:welcomePop 0.35s ease;
+}
+
+
+/* BIG GREEN TICK */
+
+.welcome-tick{
+  width:110px;
+  height:110px;
+  border-radius:50%;
+  background:#16a34a;
+  color:#fff;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin:0 auto 24px;
+  font-size:54px;
+  font-weight:900;
+  box-shadow:0 10px 25px rgba(22,163,74,0.3);
+}
+
+
+/* TITLE */
+
+.welcome-content h2{
+  font-size:42px;
+  color:#ff5a1f;
+  margin-bottom:12px;
+}
+
+
+/* SUBTEXT */
+
+.welcome-content p{
+  font-size:18px;
+  color:#555;
+}
+
+
+/* ANIMATION */
+
+@keyframes welcomePop{
+
+  from{
+    opacity:0;
+    transform:scale(0.9);
+  }
+
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+
+}
